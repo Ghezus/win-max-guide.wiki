@@ -13,7 +13,7 @@ Instead of running these stress test tools its also possible to use normal bench
 
 After installing QuickCPU open the program and on the top right click "Advanced CPU Settings" a new windows will open on this window click "FIVR Control". We are now at the window where we do all our setup. On the left you will see the domain list. We will only adjust the top 3, the "GPU Unslice" can't be changed and changing the "Sys Agent/Uncore" will not make a lot of difference and makes the system unstable.
 
-<image of FIVR control window with voltage offset labeled>
+![FIVR Control](https://raw.githubusercontent.com/Ghezus/win-max-guide/main/img/fivr-control.PNG)
 
 When doing this I always note down what everything is a before testing stability because when the system crashes you will need to know where you left of. Start by doing to following steps on all 3 domains at once until you've found your stable value, after that you can 
 tweak each domain separately. 
@@ -22,4 +22,8 @@ tweak each domain separately.
 2. Run your stress test if the system is stable return to step 1, if not go to step 3. (ALWAYS STRESS BOTH THE GPU AND CPU)
 3. If the system becomes unstable return to the last working value, return to step 1 now using a smaller step. 
 
-After finding your under-volt values you will want to make sure these are set when starting your system, currently the only way of doing this with QuickCPU is starting it with a FIVR profile.
+After finding your under-volt values you will want to make sure these are set when starting your system. First we will need to create a FIVR Profile. Click the "Create FIVR Profile" button in the bottom left of the window. A new window should now open. 
+
+![FIVR Profile](https://raw.githubusercontent.com/Ghezus/win-max-guide/main/img/fivr-profile.PNG)
+
+In the current settings list click the box in front of the settings you want to add to your profile ("Voltage Offset" for the "IA Core", "GT Slice" and "CPU Cache"). Now press the "Add to profile" button, the list on the right should now update to your values. Make sure "Apply FIVR settings on application start" is selected and press "Ok". You can now close the "Advanced CPU settings" window. On the main QuickCPU window go to "Options" and select "Start application on system startup" and "Startup on system tray". 
